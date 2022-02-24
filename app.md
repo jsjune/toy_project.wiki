@@ -65,7 +65,7 @@
    - 좌항 부분은 html 내에서 사용할 변수 이름이고, 우향 부부은 변수의 값이다.
    - html에서 {{msg}}로 사용한다.(jinja)
 - make_response() : 
-   -
+   - flask로 서버를 동작 시킬 때 외부에서 URI로 접속을 할 때 HTTP Status 상태와 함께 원하는 값을 쉽게 반환하기 위해 사용
 - jwt
    - token = jwt.encode(payload, SECRET_KEY, algorithm = 'HS256')
       - payload를 alg방식으로 암호화하여 인코딩한다. (토큰에 접근하기 위해서 secret_key가 필요하도록 만든 함수???)
