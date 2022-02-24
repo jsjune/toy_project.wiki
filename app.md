@@ -10,7 +10,7 @@
 
 # - JWT
 - 인증을 위해 쓰면 된다???
-   - **HTTP 프로토콜은 요청 간 사용자 데이터를 저장하는 수단을 제공하지 않는다.
+   - **HTTP **프로토콜은 요청 간 사용자 데이터를 저장하는 수단을 제공하지 않는다.
    - HTTP 프로토콜은 Stateless로 동작한다. 새 요청은 이전 요청에 대해 아무것도 알지 못하기 때문에 새 요청마다 다시 인증해야 한다.
    - **JWT는 공개 표준으로, 인증 및 권한 부여 여부와 같은 두 당사자(발급자 및 대상) 간에 정보를 전송하는 방법을 정의한다.**
    - 발행된 각 토큰은 디지털 서명되어 안전한 통신이 이루어 지므로 사용자는 토큰이 진짜인지 또는 위조 되었는지를 확인할 수 있다.
@@ -35,6 +35,7 @@
 - **HTTP(HyperText Transfer Protocol) : 클라이언트와 서버 사이에 이루어지는 요청/응답(request/response) 프로토콜이다. 
 - **해시 : 어떤 문자열을 더 짧은 길이의 값이나 키로 변환하는 것이다.<br> 내용 속에 글자 하나라도 다르면 완전히 다른 해시값을 가진다.<br> 그렇기 때문에 해시는 정보의 미세한 위변조를 쉽게 확인할 수 있게 해준다.
 - **base64 : 8비트 이진 데이터를 문자 코드에 영향을 받지 않는 공통 ASCII 영역의 문자들로만 이루어진 일련의 문자열로 바꾸는 인코딩 방식
+- **프로토콜 : 컴퓨터 사이에서 데이터의 교환 방식을 정의하는 규칙 체계
 - 참고자료 : <https://smoh.tistory.com/347>
 
 <br><br><br>
@@ -51,10 +52,26 @@
 
 <br>
 
-- 참고자료 : <https://victorydntmd.tistory.com/115?category=719464>, <https://victorydntmd.tistory.com/34>
+- 참고자료 : 
+   1. <https://victorydntmd.tistory.com/115?category=719464>
+   2. <https://victorydntmd.tistory.com/34> 
+   3. <https://velog.io/@junghyeonsu/%ED%94%84%EB%A1%A0%ED%8A%B8%EC%97%90%EC%84%9C-%EB%A1%9C%EA%B7%B8%EC%9D%B8%EC%9D%84-%EC%B2%98%EB%A6%AC%ED%95%98%EB%8A%94-%EB%B0%A9%EB%B2%95>
 
 <br><br><br>
 
 # - 메소드
-- render_template
-- jwt.deconde(
+- render_template(이름.html, ,msg="hello") : 
+   - templates폴더에 있는 이름.html 페이지를 반환시켜 준다.
+   - 좌항 부분은 html 내에서 사용할 변수 이름이고, 우향 부부은 변수의 값이다.
+   - html에서 {{msg}}로 사용한다.(jinja)
+- make_response() : 
+   -
+- jwt
+   - token = jwt.encode(payload, SECRET_KEY, algorithm = 'HS256')
+      - payload를 alg방식으로 암호화하여 인코딩한다. (토큰에 접근하기 위해서 secret_key가 필요하도록 만든 함수???)
+   - jwt.decode(token, SECRET_KEY, algorithms = 'HS256')
+      - alg방식으로 암호화된 token을 디코딩한다.
+- redirect(url_for(url에 연결된 함수명, 전달할 인자값))
+   - 함수명에 해당되는 url페이지를 반환한다.
+   - 전달할 인자값이 없을 경우 url 페이지만 띄운다.
+   - 전달할 인자값이 있을 경우 url에 그 인자값이 페이지에 나타난다.  
