@@ -69,6 +69,7 @@
 <br><br><br>
 
 # - GET
+- 통상적으로! 데이터 조회(Read)를 요청할 때
 ```
 $.ajax({
   type: "GET", // GET 방식으로 요청한다.
@@ -83,6 +84,7 @@ $.ajax({
 <br><br><br>
 
 # - POST
+- 통상적으로! 데이터 생성(Create), 변경(Update), 삭제(Delete) 요청 할 때
 ```
 $.ajax({
     type: "POST",
