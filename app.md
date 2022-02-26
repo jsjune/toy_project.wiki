@@ -5,6 +5,8 @@
 - requests
 - dnspython
 - flask
+- hashlib
+- datetime
 
 <br><br><br>
 
