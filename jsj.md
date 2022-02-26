@@ -65,3 +65,31 @@
 - .text() - 서택한 요소 안의 내용을 가져오거나, 다른 내용으로 바꾸는 메서드
    - $("#div").text() : 선택한 요소 안의 내용을 가져온다.
    - $("#div").text("내용 변경") : 이전 내용을 지우고 새로운 내용을 넣습니다.
+
+<br><br><br>
+
+# - GET
+```
+$.ajax({
+  type: "GET", // GET 방식으로 요청한다.
+  url: "http://spartacodingclub.shop/sparta_api/seoulair",
+  data: {}, // 요청하면서 함께 줄 데이터 (GET 요청시엔 비워두세요)
+  success: function(response){ // 서버에서 준 결과를 response라는 변수에 담음
+    console.log(response) // 서버에서 준 결과를 이용해서 나머지 코드를 작성
+  }
+})
+```
+
+<br><br><br>
+
+# - POST
+```
+$.ajax({
+    type: "POST",
+    url: "/test",
+    data: { 데이터: 데이터 },
+    success: function(response){
+       console.log(response)
+    }
+  })
+```
